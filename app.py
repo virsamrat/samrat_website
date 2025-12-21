@@ -89,4 +89,4 @@ def do_you_love_me():
 
 # 🔹 RUN
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

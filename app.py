@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -23,6 +23,8 @@ TOP_10_THOUGHTS = [
 ]
 # ==============================================
 
+
+# 🔹 HOME PAGE (purana jaisa ka taisa)
 @app.route("/")
 def home():
     return f"""
@@ -70,10 +72,21 @@ def home():
 
         <p style="margin-top:40px;">© 2025 | Made with Python</p>
 
+        <!-- 🔗 NEW PAGE LINK -->
+        <p><a href="/do-you-love-me">Open Love Page ❤️</a></p>
+
     </body>
     </html>
     """
 
+
+# 🔥 NEW PAGE (yahin add karna tha — bas itna)
+@app.route("/do-you-love-me")
+def do_you_love_me():
+    return render_template("do_you_love_me.html")
+
+
+
+# 🔹 RUN
 if __name__ == "__main__":
     app.run()
-
